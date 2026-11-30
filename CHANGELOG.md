@@ -1,3 +1,11 @@
+## 2026-11-30 — WCD-12 罗萨三页正式采用（WCD-12 / TASK-131 / DEC-093）
+
+- 来源准入：USER 事件 e125（`2026-11-29T13:16:35.902+08:00`）批准罗萨三页的来源准入、正文准入与两页视图（DEC-093；审批单 `ROSA_FORMAL_APPROVAL_PACKET.md`，SHA-256 `d92433af78326c81096577a0e2bcbe567a866fa51058a82086ea111448082806`）。迁移 `0059_wcd12_rosa_sources` 经 `scripts/apply_migration.py` 应用（task `WCD-12`，reviewer `USER`，`applied_at 2026-11-30T02:35:44+00:00`），对 `0043_wcd10_b08_author_works` 已入库的 `SRC-0650`、`SRC-0655`、`SRC-0656` 各执行一条 `UPDATE sources SET public_content_scope = …`，文本取自审批单、限定为各自对应的 WCD-12 字段；不新增行、不改其他列、不动 `metadata`。`sources` 仍为 795，`migration_log` 58 → 59，其余表不变。
+- 正文准入：`data/v2/curation/PUBLIC_CONTENT.json` 中 13 个字段 wrapper（`V1-ENT-0217` 5 项、`V1-ENT-0218` 5 项、`V1-ENT-0219` 3 项）写入已验收的候选正文，逐键与上一轮接受件逐字节相同（文件 SHA-256 `ef3ed77786288935ca7885d7bc4b56f80e3d06cdae2e1b95233f8b7df3b06343`）；`status` 为 `auto_approved`、reviewer `USER`、`reviewed_at 2026-11-29`，`source_refs` 分别只指向 `SRC-0655`、`SRC-0656`、`SRC-0650`，`research_refs` 清空，`created_at` 保留。其余 wrapper、达里奥（`V1-ENT-0224`）全部字段与全部 CSV 不变。Web Data 由 `scripts/build_v2_web_data.py` 以既有 `generated_at` 重建，`counts` 不变。
+- 两页视图：`site/app.js` 只对 `V1-ENT-0218`（《萨加拉纳》）、`V1-ENT-0219`（《第一故事》）显示眉标签“作品集 · LITERARY EDITION”（须公开且带 `reader_content` 作品投影）；URL、canonical 与 og:url 不变。`scripts/build_v2_deploy_bundle.py` 未改：main 已把全部已索引作品集构建为作品页外壳，其余 8 个作品集壳与 main 构建逐字节相同（眉标签仍为“作品档案”，不在本次范围）；`V1-ENT-0217`（《广阔腹地：条条小径》）外壳不变、正文更新。
+- 治理同步：`data/v2/curation/README.md` 的“314 条来源”按主库实查改为 795（O-5）；同句其余旧数字未改，登记为 O-7 观察。
+- 门禁与边界：版本号不变（Research Data 1.5.0 development candidate / Research Schema 0.4 / Web Data `v2-web-0.3` / Web Product 0.6.0 Development）；Public Release 继续暂停，`V1-ENT-0224` 仍无路由。USER 事件 e135（`2026-11-30T09:18:01+08:00`）批准提交并创建 PR；该 PR 以草稿创建，不合并、不打标签、不部署。已知限制：`metadata.sha256.sources` 为 V1 历史表指纹，本次按审批范围不改 `metadata`；`data/exports/wcd10-type-correction/` 未随本次迁移重建；WCD-10 冻结检查点 oracle 钉在 `0058`，含 `0059` 的分支上 CI job `wcd10-research-integrity` 预期失败，须待 oracle 重定（单独 PR）合入 `main` 后补登 `0059` 并重跑回归转绿，方可提交 USER 合并批准。
+
 ## 2026-10-15 — PR #38 合并后文档同步（TASK-130）
 
 - PR #38 已合并至 `main`，合并提交为 `e7b38bd4bf7fd2c6e715197cdf5e9034c2b5a449`；合并后的 [main CI](https://github.com/Yillan-lamb/latin-american-literature-map/actions/runs/38705250323) 与 [Pages 开发预览部署](https://github.com/Yillan-lamb/latin-american-literature-map/actions/runs/38705250301) 均通过。

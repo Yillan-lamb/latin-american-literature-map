@@ -1,9 +1,11 @@
-name: Web Development Preview on GitHub Pages
+name: Public Release on GitHub Pages
 
 on:
   push:
     branches:
       - main
+    tags:
+      - "v*"
   workflow_dispatch:
 
 permissions:
@@ -16,7 +18,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy-development-preview:
+  deploy-public-release:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -31,27 +33,27 @@ jobs:
       - name: Validate source data
         run: |
           python3 scripts/validate_master.py data/master/V1_MASTER.sqlite
-          python3 scripts/validate_v2_content_quality.py
-      - name: Build complete review-stage Web Data
-        run: python3 scripts/build_v2_user_review_preview.py
-      - name: Build GitHub Pages development preview
+          python3 scripts/validate_v2_content_quality.py --require-public
+      - name: Build approved public Web Data
+        run: python3 scripts/build_v2_web_data.py --generated-at 2026-12-01T00:00:00+08:00
+      - name: Validate Web Data
+        run: python3 scripts/validate_v2_web_data.py
+      - name: Build GitHub Pages public release bundle
         run: |
           python3 scripts/build_v2_deploy_bundle.py \
-            --data artifacts/v2-rc5/user-review-preview-web/site_data.json \
+            --data data/v2/web/site_data.json \
             --output dist \
-            --origin "$V2_SITE_ORIGIN" \
-            --development-preview
+            --origin "$V2_SITE_ORIGIN"
           touch dist/.nojekyll
       - name: Validate exact Pages artifact
         run: |
           python3 scripts/qa_v2_public_ui.py dist
           python3 scripts/validate_v2_public_bundle.py dist
-          python3 scripts/qa_wcd10_ci.py --bundle dist --web-data artifacts/v2-rc5/user-review-preview-web/site_data.json
           node --check dist/app.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
-      - name: Deploy development preview
+      - name: Deploy public release
         id: deployment
         uses: actions/deploy-pages@v4

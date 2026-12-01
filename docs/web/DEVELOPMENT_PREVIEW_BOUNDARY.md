@@ -1,13 +1,15 @@
 # 开发预览与研究数据边界
 
-GitHub Pages 展示开发预览，Public Release 仍暂停。开发预览与标准公开包采用不同的策展输入；比较研究变更的影响时，必须分别比较同模式的 base/head 产物。
+> 状态（2026-12-01）：GitHub Pages 已改为正式公开发布（Web 0.1.1），只部署 `auto_approved` 内容。本文描述的 USER_REVIEW 开发预览模式不再部署到 Pages，仅保留给 CI 内部 QA 构建（`v2-ci.yml` 浏览器回归）与历史审计。
+
+以下为开发预览模式（历史与 CI QA 用途）的边界说明。开发预览与正式公开包采用不同的策展输入；比较研究变更的影响时，必须分别比较同模式的 base/head 产物。
 
 | 构建层 | 输入与用途 | 是否直接上传 Pages |
 | --- | --- | --- |
 | 完整研究 Web Data | SQLite、Geo、Curation、Presentation；保留研究事实、卡片、关系及独立审核队列 | 否 |
-| 标准公开包 | 默认策展状态经 `build_v2_web_data.py` 和 `build_v2_deploy_bundle.py` 投影、裁剪 | 否，当前 Pages 使用下述开发模式 |
-| USER_REVIEW Web Data | `build_v2_user_review_preview.py` 在临时副本中将 `PUBLIC_CONTENT` 字段状态和指定 Presentation 组状态转为 `auto_approved`，用于检查既有待审策展文案 | 否，仍包含完整研究数据 |
-| Pages 实际包 | 上述 USER_REVIEW Web Data 再经 deploy builder，使用仓库 HTTPS origin、`--development-preview` 和 `.nojekyll` | 只上传此 `dist/` |
+| 正式公开包 | 已批准策展状态经 `build_v2_web_data.py` 和 `build_v2_deploy_bundle.py` 投影、裁剪 | 是（Web 0.1.1 起，无预览标识） |
+| USER_REVIEW Web Data | `build_v2_user_review_preview.py` 在临时副本中将 `PUBLIC_CONTENT` 字段状态和指定 Presentation 组状态转为 `auto_approved`，用于检查既有待审策展文案 | 否，仅 CI QA |
+| Pages 历史预览包 | 上述 USER_REVIEW Web Data 再经 deploy builder，使用仓库 HTTPS origin、`--development-preview` 和 `.nojekyll` | 否（2026-12-01 起不再部署） |
 
 预览转换不写回源 Curation、Presentation 或 SQLite，不修改研究事实的 admission 状态。它不授权 WCD-10 内容公开；Research-only 标记仍优先于 subject 或关系端点的可见性。`hold`、研究缺口、研究说明及未准入事实不能通过研究层备用正文、时间线、搜索或关系旁路进入部署包。开发预览中可见的既有待审策展文案属于该模式的设计，不能据此推定正式发布批准。
 

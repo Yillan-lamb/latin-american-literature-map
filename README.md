@@ -4,7 +4,7 @@
 
 一个面向中文读者的研究型数字文学项目，通过可追溯的数据连接拉丁美洲的作家、作品、城市、国家、文学运动、历史事件与文学主题。
 
-[浏览 GitHub Pages 开发预览](https://yillan-lamb.github.io/latin-american-literature-map/)
+[浏览 GitHub Pages 正式公开站点](https://yillan-lamb.github.io/latin-american-literature-map/)
 
 ## 项目是什么
 
@@ -76,19 +76,18 @@ Map / Timeline / Pages / Search
 - **正式 Research Data Release**：`Data V1.0.0`，保留为已发布的历史基线；
 - **当前 Development Data**：`Data 1.5.0 development candidate`。WCD-10 已完成 61 位核心作者、21 个批次及必要回补，累计新增 419 个作品/合集、1659 项事实和 436 条关系；迁移 0058 修正了 15 个合集类型。合理研究缺口保留，新增研究内容仍为 Research-only。详见[最终全量审计](./data/changesets/WCD-10/FINAL_AUDIT/FINAL_AUDIT.md)与[61 作者矩阵](./data/changesets/WCD-10/FINAL_AUDIT/AUTHOR_MATRIX.md)。
 - **当前 Research Schema**：`0.4`；**Web Data schema**：`v2-web-0.3`。
-- **当前 Web Development**：`Web 0.6.0 Development`。WCD-11 的文学档案视觉系统、完整公开搜索索引和时间线组合筛选已集成；WCD-09 的 Natural Earth 50m 底图、LAEA 投影及地理中立性说明继续适用。
+- **当前 Web Release**：`Web 0.1.1 Release`（2026-12-01 正式公开发布）。WCD-11 的文学档案视觉系统、完整公开搜索索引和时间线组合筛选已集成；WCD-09 的 Natural Earth 50m 底图、LAEA 投影及地理中立性说明继续适用。
 - **WCD-12 罗萨三页**：`V1-ENT-0217`、`V1-ENT-0218`、`V1-ENT-0219` 经 USER 批准（DEC-093）正式采用。迁移 `0059` 只把三项来源（`SRC-0650`、`SRC-0655`、`SRC-0656`）的公开内容范围限定为对应的 WCD-12 字段，来源记录仍为 795；13 个字段正文准入 `PUBLIC_CONTENT.json`；`V1-ENT-0218`、`V1-ENT-0219` 两页以“作品集”眉标签呈现，URL 不变。
 - **验证状态**：完整 Python 回归为 193 项；CI 自动验证冻结基线的 58 条迁移、19 张表、SQLite 完整性与外键、三格式导出及 Research-only 隔离。研究终审时的 173 项是此前检查点数量；合并前工程补强及复现方式见[PR #38 完整性审计](./project/audits/web/PR38_PREMERGE_INTEGRITY.md)。
-- **公开状态**：GitHub Pages 自动部署开发预览，正式 Public Release 仍暂停。合并研究数据和部署开发预览均不等同于正式研究数据或产品发布。
+- **公开状态**：已于 2026-12-01 正式公开发布（`Web 0.1.1 Release`）。GitHub Pages 在 `main` 更新和 `v*` tag 推送时自动部署已批准公开内容（`auto_approved`），不再发布带横幅的审核预览；`hold` 字段、研究缺口与 Research-only 内容仍不进入公开构建。
 
-### 标准公开包与开发预览
+### 公开发布内容
 
-| 构建模式 | 可展示对象 | 路由 | PR #38 同模式 base/head 比较 |
-| --- | ---: | ---: | --- |
-| 标准公开包 | 127 | 139 | 177 个文件字节一致 |
-| GitHub Pages USER_REVIEW 开发预览 | 271 | 288 | 327 个实际部署文件字节一致 |
+| 发布通道 | 公开对象 | 路由 | 部署文件 |
+| --- | --- | ---: | ---: |
+| GitHub Pages 正式公开（Web 0.1.1，2026-12-01） | 271（61 位作者／170 部作品/合集／31 个地点／9 个地理节点） | 283 | 321 |
 
-开发预览包含 61 位作者及 170 部作品/合集。两种模式使用不同的策展输入；以上比较分别固定了构建时间与 origin。WCD-10 新增研究事实、卡片和关系在两种模式下均未增加网页公开内容。构建分层、临时审核状态处理与实际上传边界见[开发预览说明](./docs/web/DEVELOPMENT_PREVIEW_BOUNDARY.md)。
+正式公开站点只包含 `auto_approved` 内容；`hold` 字段（作者 7、作品 13、地点 1，计 21 个字段）与研究缺口不进入公开构建。构建输入、验证门禁与部署边界见[发布工作流](./.github/workflows/v2-pages.yml)与[版本文档](./docs/releases)。
 
 详细变更见 [CHANGELOG](./CHANGELOG.md) 和 [版本文档](./docs/releases)。
 

@@ -20,6 +20,6 @@ python3 scripts/validate_wcd09_implementation.py
 
 旧 `site/assets/latin-america-countries.geojson` 只作为回滚资产保留，不再是活动地图入口。
 
-当前 [Pages 工作流](../.github/workflows/v2-pages.yml) 在 `main` 更新后自动部署开发预览，也支持手动触发。它先由 `build_v2_user_review_preview.py` 在临时输入中生成 USER_REVIEW 预览，再由 deploy builder 使用仓库 HTTPS origin 和 `--development-preview` 生成经过裁剪的 `dist/`；只有通过公开包与研究隔离检查的 `dist/` 被上传。
+当前 [Pages 工作流](../.github/workflows/v2-pages.yml) 是正式公开发布通道（Web 0.1.1，2026-12-01 起）：在 `main` 更新或 `v*` tag 推送时自动部署，也支持手动触发。它先运行 `build_v2_web_data.py` 构建已批准（`auto_approved`）的 Web Data 并通过 `validate_v2_web_data.py` 校验，再由 deploy builder 使用仓库 HTTPS origin 生成正式 `dist/`（无审核预览横幅）；只有通过 `qa_v2_public_ui.py` 与 `validate_v2_public_bundle.py` 的 `dist/` 被上传。
 
-该开发预览为 271 个对象、288 条路由；默认策展输入生成的标准公开包为 127 个对象、139 条路由。两者的用途及字段边界见[开发预览说明](../docs/web/DEVELOPMENT_PREVIEW_BOUNDARY.md)。正式 Public Release 仍须 USER 单独开启并批准，不能将当前自动预览工作流视作正式发布批准。本目录本身不执行部署。
+正式公开站点为 271 个对象（61 位作者、170 部作品/合集、31 个地点、9 个地理节点）、283 条路由、321 个部署文件；`hold` 字段与研究缺口不进入公开构建。历史开发预览模式（`--development-preview`）仅保留给 CI 内部 QA 构建，不再部署；边界说明见[开发预览说明](../docs/web/DEVELOPMENT_PREVIEW_BOUNDARY.md)。本目录本身不执行部署。

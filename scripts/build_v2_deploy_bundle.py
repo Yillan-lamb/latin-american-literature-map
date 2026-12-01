@@ -19,7 +19,7 @@ except ModuleNotFoundError:
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATA = ROOT / "data/v2/web/site_data.json"
 SITE_FILES = ("app.js", "styles.css")
-DEVELOPMENT_PREVIEW_BANNER = "Web 0.6.0 Development Preview｜WCD-11 正式视觉集成｜正式 Public Release 仍暂停"
+DEVELOPMENT_PREVIEW_BANNER = "Web 0.1.1 Development Preview｜QA 预览构建，不对外部署；正式版以 GitHub Pages 发布为准"
 
 # The complete Web Data keeps the research admission vocabulary for internal
 # review.  A deployment bundle may retain only facts that have a public-safe

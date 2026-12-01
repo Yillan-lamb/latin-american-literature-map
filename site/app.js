@@ -684,6 +684,13 @@ function renderAuthor(id) {
   ${anecdoteSection(copy.anecdotes)}`;
 }
 
+// Only these two approved collections are released as collection reading pages, and only
+// while public with a reader_content works projection. Every other collection or work keeps
+// the default work-profile label.
+const COLLECTION_PROFILE_IDS = new Set(["V1-ENT-0218", "V1-ENT-0219"]);
+const releasedCollection = (item) => item.entity_type === "collection" && COLLECTION_PROFILE_IDS.has(item.entity_id)
+  && isPublic(item.entity_id) && (data.reader_content?.works || []).some((entry) => entry.target_id === item.entity_id);
+
 function renderWork(id) {
   const item = entity(id);
   const card = cardFor(id);
@@ -705,7 +712,7 @@ function renderWork(id) {
     ? `<a class="linked-item" href="${hrefFor("author", author.entity_id)}"><strong>${escapeHtml(author.name_zh)}</strong><span>作者</span></a>`
     : `<article class="linked-item"><strong>${escapeHtml(author.name_zh)}</strong><span>作者</span></article>`).join("");
   setMeta(item.name_zh, summary, routePath("work", id));
-  app.innerHTML = `<section class="page-header work-profile-header"><div class="work-profile-copy"><p class="eyebrow">作品档案 · LITERARY EDITION</p><h1 class="display-title">${escapeHtml(item.name_zh)}</h1>${item.original_name ? `<p class="work-profile-original">${escapeHtml(item.original_name)}</p>` : ""}<div class="page-header-meta">${authorLabel}${year ? `<span class="tag">${escapeHtml(year)}</span>` : ""}${genre ? `<span class="tag">${escapeHtml(genre)}</span>` : ""}${card?.country_or_region ? `<span class="tag">${escapeHtml(card.country_or_region)}</span>` : ""}</div><p class="lede">${escapeHtml(summary)}</p></div><figure class="work-profile-edition">${editionCoverMarkup(item, year)}<figcaption>项目原创策展版式，非原书封面。</figcaption></figure></section>
+  app.innerHTML = `<section class="page-header work-profile-header"><div class="work-profile-copy"><p class="eyebrow">${releasedCollection(item) ? typeLabel("collection") : "作品档案"} · LITERARY EDITION</p><h1 class="display-title">${escapeHtml(item.name_zh)}</h1>${item.original_name ? `<p class="work-profile-original">${escapeHtml(item.original_name)}</p>` : ""}<div class="page-header-meta">${authorLabel}${year ? `<span class="tag">${escapeHtml(year)}</span>` : ""}${genre ? `<span class="tag">${escapeHtml(genre)}</span>` : ""}${card?.country_or_region ? `<span class="tag">${escapeHtml(card.country_or_region)}</span>` : ""}</div><p class="lede">${escapeHtml(summary)}</p></div><figure class="work-profile-edition">${editionCoverMarkup(item, year)}<figcaption>项目原创策展版式，非原书封面。</figcaption></figure></section>
   <section class="content-grid"><div class="content-copy"><h2>它讲了什么</h2><p>${escapeHtml(introduction)}</p>${whyRead ? `<h2>为什么值得读</h2><div class="feature-grid">${whyRead.map((point) => `<article><h3>${escapeHtml(point.title)}</h3><p>${escapeHtml(point.text)}</p></article>`).join("")}</div>` : ""}</div><aside class="side-rail"><div class="info-box"><h3>作品概览</h3><dl class="info-list">${authors[0] ? `<div><dt>作者</dt><dd>${escapeHtml(authors[0].name_zh)}</dd></div>` : ""}${year ? `<div><dt>首次出版/发表</dt><dd>${escapeHtml(year)}</dd></div>` : ""}${genre ? `<div><dt>体裁</dt><dd>${escapeHtml(genre)}</dd></div>` : ""}${card?.country_or_region ? `<div><dt>国家或地区</dt><dd>${escapeHtml(card.country_or_region)}</dd></div>` : ""}</dl></div>${copy.reading_approach ? `<div class="info-box"><h3>怎么读这本书</h3><p>${escapeHtml(copy.reading_approach)}</p></div>` : ""}</aside></section>
   ${narrativeFeatures.length ? `<section class="section"><div class="section-heading"><h2>叙事与形式</h2><p>从叙事结构与语言方式进入。</p></div><div class="feature-grid">${narrativeFeatures.map((feature) => `<article><h3>${escapeHtml(feature.title)}</h3>${feature.text ? `<p>${escapeHtml(feature.text)}</p>` : ""}</article>`).join("")}</div></section>` : ""}
   ${locations.length || copy.location_note ? `<section class="section"><div class="section-heading"><h2>它发生在哪里</h2>${copy.location_note ? `<p>${escapeHtml(copy.location_note)}</p>` : ""}</div><div class="card-grid">${locations.map(placeCard).join("")}</div></section>` : ""}

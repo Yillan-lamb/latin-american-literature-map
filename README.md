@@ -77,6 +77,7 @@ Map / Timeline / Pages / Search
 - **当前 Development Data**：`Data 1.5.0 development candidate`。WCD-10 已完成 61 位核心作者、21 个批次及必要回补，累计新增 419 个作品/合集、1659 项事实和 436 条关系；迁移 0058 修正了 15 个合集类型。合理研究缺口保留，新增研究内容仍为 Research-only。详见[最终全量审计](./data/changesets/WCD-10/FINAL_AUDIT/FINAL_AUDIT.md)与[61 作者矩阵](./data/changesets/WCD-10/FINAL_AUDIT/AUTHOR_MATRIX.md)。
 - **当前 Research Schema**：`0.4`；**Web Data schema**：`v2-web-0.3`。
 - **当前 Web Development**：`Web 0.6.0 Development`。WCD-11 的文学档案视觉系统、完整公开搜索索引和时间线组合筛选已集成；WCD-09 的 Natural Earth 50m 底图、LAEA 投影及地理中立性说明继续适用。
+- **WCD-12 罗萨三页**：`V1-ENT-0217`、`V1-ENT-0218`、`V1-ENT-0219` 经 USER 批准（DEC-093）正式采用。迁移 `0059` 只把三项来源（`SRC-0650`、`SRC-0655`、`SRC-0656`）的公开内容范围限定为对应的 WCD-12 字段，来源记录仍为 795；13 个字段正文准入 `PUBLIC_CONTENT.json`；`V1-ENT-0218`、`V1-ENT-0219` 两页以“作品集”眉标签呈现，URL 不变。
 - **验证状态**：完整 Python 回归为 193 项；CI 自动验证冻结基线的 58 条迁移、19 张表、SQLite 完整性与外键、三格式导出及 Research-only 隔离。研究终审时的 173 项是此前检查点数量；合并前工程补强及复现方式见[PR #38 完整性审计](./project/audits/web/PR38_PREMERGE_INTEGRITY.md)。
 - **公开状态**：GitHub Pages 自动部署开发预览，正式 Public Release 仍暂停。合并研究数据和部署开发预览均不等同于正式研究数据或产品发布。
 
